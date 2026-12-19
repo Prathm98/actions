@@ -9,10 +9,7 @@ import { deleteVideosByNumber } from './cleanUp.js'
 
 const PlayLists = ['PLVNn8UuPqxhe3zGFQ-UaKC-P2ZzsDGk4I', 'PLX2M9DyVs6FA']
 const Titles = ['Chanakya Niti', 'Vidura Niti']
-const DataSets = {
-  0: Data,
-  1: DataV,
-}
+const DataSets = [Data, DataV]
 
 const getData = (ch) => {
   let resolvedDataSet = 0,
@@ -21,7 +18,7 @@ const getData = (ch) => {
     resolvedDataSet = 1
     episode = ch - 300
   }
-  const DataItem = DataSets[resolvedDataSet][ch - 1]
+  const DataItem = DataSets[resolvedDataSet][episode - 1]
   const title = `${Titles[resolvedDataSet]} - Episode ${episode}`
   const caption = `
 ${DataItem['meaning_english'].replace(/\n/g, ' ')}
