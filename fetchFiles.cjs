@@ -6,6 +6,7 @@ const REPO = process.env.GIT_REPO
 const BRANCH = process.env.GIT_BRANCH_RS
 
 async function downloadVideo(FILE_PATH, OUTPUT_FILE) {
+  console.log('F', FILE_PATH, BRANCH)
   try {
     // 1️⃣ Get file from GitHub API
     const res = await axios.get(
@@ -25,7 +26,6 @@ async function downloadVideo(FILE_PATH, OUTPUT_FILE) {
     return true
   } catch (err) {
     console.log('❌ Error downloading file:', err.response?.data || err.message)
-    console.log('❌ Error downloading file:', err.message)
     return false
   }
 }
