@@ -17,8 +17,8 @@ async function run() {
 
   const getFiles = async (current, i) => {
     const { ch: chapter, verse } = pm.getChapterAndVerse(current)
-    const filePath = `content/final${chapter}/final${verse}-${i}.mp4`
-    const outputFile = `content/final${chapter}-${verse}-${i}.mp4`
+    const filePath = `content/${chapter}/video_${verse}.mp4`
+    const outputFile = `content/final${chapter}-${verse}.mp4`
 
     console.log('processing', filePath)
 

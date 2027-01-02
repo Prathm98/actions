@@ -3,7 +3,7 @@ const axios = require('axios')
 
 const GITHUB_PAT = process.env.GIT_PAT
 const REPO = process.env.GIT_REPO
-const BRANCH = process.env.GIT_BRANCH
+const BRANCH = process.env.GIT_BRANCH_RS
 
 async function downloadVideo(FILE_PATH, OUTPUT_FILE) {
   try {
@@ -16,7 +16,7 @@ async function downloadVideo(FILE_PATH, OUTPUT_FILE) {
           Accept: 'application/vnd.github.v3.raw', // 👈 binary response
         },
         responseType: 'arraybuffer', // 👈 important
-      }
+      },
     )
 
     fs.writeFileSync(OUTPUT_FILE, Buffer.from(res.data))

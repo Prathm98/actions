@@ -6,41 +6,47 @@ import ProgressManager from './ProgressManager.cjs'
 import run from './actions.cjs'
 import { deleteVideosByNumber } from './cleanUp.js'
 
-const numbers = [
-  '१',
-  '२',
-  '३',
-  '४',
-  '५',
-  '६',
-  '७',
-  '८',
-  '९',
-  '१०',
-  '११',
-  '१२',
-  '१३',
-  '१४',
-  '१५',
-  '१६',
-  '१७',
-  '१८',
+const numbers = {
+  0: '0',
+  1: '१',
+  2: '२',
+  3: '३',
+  4: '४',
+  5: '५',
+  6: '६',
+  7: '७',
+  8: '८',
+  9: '९',
+}
+
+const tk = [
+  'बालकाण्ड',
+  'अयोध्यकाण्ड',
+  'अरण्यकाण्ड',
+  'किष्किन्धकाण्ड',
+  'सुन्दरकाण्ड',
+  'युद्धकाण्ड',
 ]
 
+const getHindiNumber = (num) => {
+  const numStr = num.toString()
+  let hindiNumStr = ''
+  for (let char of numStr) {
+    hindiNumStr += numbers[char] || char
+  }
+  return hindiNumStr
+}
+
 const getData = (ch, verse) => {
-  const DataItem = Data[`chapter${ch}`][verse - 1]
-  const title = `Gita Chapter ${ch} - Verse ${verse}`
-  const caption = `Gita Chapter ${ch} - Verse ${verse}
+  const DataItem = Data[`kand${ch}`][verse - 1]
+  const title = `Valamiki Ramayan kand ${ch} - sarga ${verse}`
+  const caption = `Valamiki Ramayan kand ${ch} - sarga ${verse}
 
-गीता अध्याय ${numbers[ch - 1]} - श्लोक ${DataItem['shloka_number']}
+वाल्मीकिरामायण ${tk[ch - 1]} - सर्ग ${getHindiNumber(verse)}
 
-${DataItem['shloka'].replace(/\n/g, ' ')}
+${DataItem['title_hindi'].replace(/\n/g, ' ')}
 
-${DataItem['sandesh'].replace(/\n/g, ' ')}
-
-#hoonerwala #explorepage #explore #Geeta #gita #bhagwat #spiritual #bhagwatgeeta #bhakti #devotional #art #motivational #chapter${ch} #गीता #अध्याय${
-    numbers[ch - 1]
-  } #श्लोक${DataItem['shloka_number']}
+#hoonerwala #explorepage #explore #ram #spiritual #bhakti #devotional #art #motivational #kand${ch} ${DataItem['hashtags'].join(' ')}
 
 Disclaimer: This content and the images are AI-generated. The facts and information provided are for general informational purposes only and may not represent the most current or accurate details. Please verify with credible sources before making decisions. Always consult multiple references for confirmation.`
 
@@ -69,10 +75,10 @@ async function runner() {
   if (minValue === currentYt) {
     // YT UPLOAD
     ytRes = await uploadYTVideo(
-      `./content/final${YtCh}-${YtVerse}-1.mp4`,
+      `./content/final${YtCh}-${YtVerse}.mp4`,
       ytData.title,
       ytData.caption,
-      `./thumbnails/chapter${YtCh}/${YtVerse}/covernk.png`,
+      `./thumbnails/${YtCh}/${YtVerse}/cover.png`,
     )
     if (ytRes) {
       pm._load()
@@ -103,7 +109,7 @@ async function runner() {
       videoIdFB = await uploadReel(
         pageAccessTokenFB,
         pageIdFB,
-        `./content/final${FBCh}-${FBVerse}-1.mp4`,
+        `./content/final${FBCh}-${FBVerse}.mp4`,
         fbData.caption,
       )
     } catch (err) {

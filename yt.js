@@ -23,7 +23,7 @@ async function authorize() {
   const oAuth2Client = new google.auth.OAuth2(
     client_id,
     client_secret,
-    redirect_uris[0]
+    redirect_uris[0],
   )
 
   // Load previously saved token
@@ -52,7 +52,7 @@ async function authorize() {
           oAuth2Client.setCredentials(tokens)
           fs.writeFileSync(TOKEN_PATH, JSON.stringify(tokens))
           resolve(oAuth2Client)
-        }
+        },
       )
     })
   }
@@ -88,11 +88,10 @@ async function uploadVideo(auth, videoPath, title, description, thumbnail) {
               'hoonerwala',
               'explorepage',
               'explore',
-              'Geeta',
-              'gita',
-              'bhagwat',
               'spiritual',
-              'bhagwatgeeta',
+              'ramayana',
+              'valmiki',
+              'ram',
               'bhakti',
               'devotional',
               'art',
@@ -114,7 +113,7 @@ async function uploadVideo(auth, videoPath, title, description, thumbnail) {
           const progress = (evt.bytesRead / fs.statSync(videoPath).size) * 100
           process.stdout.write(`Uploading: ${progress.toFixed(2)}%\r`)
         },
-      }
+      },
     )
     console.log('\nYT Video uploaded. Video ID:', res.data.id)
 
@@ -133,7 +132,7 @@ async function uploadVideo(auth, videoPath, title, description, thumbnail) {
       part: 'snippet',
       requestBody: {
         snippet: {
-          playlistId: 'PLTrWyFxce72SUKsyLabrMCz94WfTYkpzN',
+          playlistId: 'PLBHoEUTb5J7E',
           resourceId: {
             kind: 'youtube#video',
             videoId: res.data.id,
@@ -157,7 +156,7 @@ const uploadYTVideo = async (videoPath, title, description, thumbnail) => {
       videoPath,
       title,
       description,
-      thumbnail
+      thumbnail,
     )
     return res
   } catch (error) {

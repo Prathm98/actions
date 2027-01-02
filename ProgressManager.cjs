@@ -3,10 +3,8 @@ const path = require('path')
 
 const FILE_PATH = path.join(__dirname, 'progress.json')
 
-// Verse counts per chapter (Bhagavad Gita)
-const VERSES_PER_CHAPTER = [
-  47, 72, 43, 42, 29, 47, 30, 28, 34, 42, 55, 20, 35, 27, 20, 24, 28, 78,
-]
+// Verse counts per chapter (Ramayana)
+const VERSES_PER_CHAPTER = [77, 119, 75, 67, 68, 131]
 
 class ProgressManager {
   constructor(filePath = FILE_PATH) {
