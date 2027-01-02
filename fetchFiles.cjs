@@ -25,6 +25,7 @@ async function downloadVideo(FILE_PATH, OUTPUT_FILE) {
     return true
   } catch (err) {
     console.log('❌ Error downloading file:', err.response?.data || err.message)
+    console.log('❌ Error downloading file:', err.message)
     return false
   }
 }
